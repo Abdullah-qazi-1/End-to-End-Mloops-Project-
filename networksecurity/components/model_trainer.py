@@ -21,9 +21,8 @@ from sklearn.ensemble import (
     RandomForestClassifier,
 )
 
-os.environ["MLFLOW_TRACKING_URI"] = "https://dagshub.com/Abdullah-qazi-1/networksecurity.mlflow"
-os.environ["MLFLOW_TRACKING_USERNAME"] = "Abdullah-qazi-1"
-os.environ["MLFLOW_TRACKING_PASSWORD"] = "bccd39a3c23640e2d87dc64eb564a0b2f1e01035"
+# MLflow reads tracking URI and credentials from the environment, if configured.
+# With no remote configuration, MLflow uses its default local tracking store.
 
 
 class ModelTrainer:
@@ -36,7 +35,6 @@ class ModelTrainer:
             raise NetworkSecurityException(e, sys)
 
     def track_mlflow(self, best_model, classificationmetric):
-        mlflow.set_registry_uri("https://dagshub.com/Abdullah-qazi-1/networksecurity.mlflow")
         tracking_url_type_store = urlparse(mlflow.get_tracking_uri()).scheme
         with mlflow.start_run():
             f1_score = classificationmetric.f1_score
@@ -70,12 +68,12 @@ class ModelTrainer:
             },
             "Gradient Boosting": {
                 'learning_rate': [.1, .01, .05, .001],
-                'subsample': [0.6, 0.7, 0.75, 0.85, 0.9],
+                'subsample': [0.6, 0.7, 0.75, 0.9],
                 'n_estimators': [8, 16, 32, 64, 128, 256]
             },
             "Logistic Regression": {},
             "AdaBoost": {
-                'learning_rate': [.1, .01, .001],
+                'learning_rate': [.1, .01, .05, .001],
                 'n_estimators': [8, 16, 32, 64, 128, 256]
             }
         }
