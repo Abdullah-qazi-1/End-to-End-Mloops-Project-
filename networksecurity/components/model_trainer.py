@@ -68,12 +68,12 @@ class ModelTrainer:
             },
             "Gradient Boosting": {
                 'learning_rate': [.1, .01, .05, .001],
-                'subsample': [0.6, 0.7, 0.75, 0.9],
+                'subsample': [0.6, 0.7, 0.75, 0.85, 0.9],
                 'n_estimators': [8, 16, 32, 64, 128, 256]
             },
             "Logistic Regression": {},
             "AdaBoost": {
-                'learning_rate': [.1, .01, .05, .001],
+                'learning_rate': [.1, .01, .001],
                 'n_estimators': [8, 16, 32, 64, 128, 256]
             }
         }
