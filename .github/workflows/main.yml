@@ -26,6 +26,8 @@ jobs:
         run: echo "Running unit tests"
 
   build-and-push-ecr-image:
+    # Disabled for this practice project; re-enable when AWS is configured.
+    if: ${{ false }}
     name: Continuous Delivery
     needs: integration
     runs-on: ubuntu-latest
@@ -61,6 +63,8 @@ jobs:
           echo "::set-output name=image::$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 
   Continuous-Deployment:
+    # Disabled until AWS deployment is needed again.
+    if: ${{ false }}
     needs: build-and-push-ecr-image
     runs-on: self-hosted
     steps:
